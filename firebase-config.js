@@ -1,4 +1,10 @@
-// 貼上 Firebase 專案設定後即啟用「帳號登入 + 雲端同步 + 排行榜」。
-// 這些值本來就會公開在網頁中，安全性由 firestore.rules 控制。
-// 保持 null 時，網站以「免登入、只存在瀏覽器」模式運作。
-window.FB_CONFIG = null;
+// Firebase 網頁設定（公開值，安全性由 firestore.rules 控制）
+window.FB_CONFIG = {
+  apiKey: "AIzaSyCLwhepBK5v0HojrVd3Y9uXG5rH1cgV6Do",
+  authDomain: "trader-57334.firebaseapp.com",
+  projectId: "trader-57334",
+  storageBucket: "trader-57334.firebasestorage.app",
+  messagingSenderId: "653166992097",
+  appId: "1:653166992097:web:f72eb3729fc081b584b5a0",
+  measurementId: "G-KBZM3KFZ4J"
+};
