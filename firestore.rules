@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 每位使用者的完整紀錄：只有本人能讀寫
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid
+        && (request.resource == null || request.resource.data.blob.size() < 900000);
+    }
+    // 排行榜：所有人可讀，只能寫自己的那一列
+    match /leaderboard/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.ret is number && request.resource.data.realRet is number
+        && request.resource.data.score is number && request.resource.data.score <= 100;
+    }
+  }
+}
