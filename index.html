@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>買按成賣了</title>
-<meta name="claude:search" content="「買按成賣了」是暗色星空主題的股票交易練習網站，給新手學習K線、趨勢、均線、RSI、停損、ETF與定期定額等基礎觀念。可玩趨勢判讀小遊戲、用虛擬資金做模擬交易（練習與實戰模式），並由系統分析交易紀錄、給出策略建議，另附市場新聞整理與名詞表。介面為螢光線條與閃爍星空，手機平板電腦皆可用，類似模擬股市、交易教室。">
+<meta name="claude:search" content="「買按成賣了」是暗色星空主題的股票交易練習網站，給新手學習K線、趨勢、均線、RSI、停損、ETF、定期定額、槓桿與加密貨幣等基礎觀念。可玩趨勢判讀小遊戲、用虛擬資金做模擬交易（練習與實戰模式），並由系統分析交易紀錄、給出策略建議，另附市場新聞整理與名詞表。介面為螢光線條與閃爍星空，手機平板電腦皆可用，類似模擬股市、交易教室。">
 <script src="firebase-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,9 +97,9 @@ nav.top a.on,.tabbar a.on{color:var(--cy);text-shadow:0 0 10px rgba(62,242,255,.
     <div class="card stat"><b id="hsS">—</b><span>交易策略分數</span></div>
   </div>
   <div class="feat">
-    <a class="card" href="#learn"><h3>學習中心</h3><p>13 堂新手課：K 線、趨勢、支撐壓力、均線、RSI、停損、部位控管、ETF 與定期定額、本益比與交易心理，每堂附小測驗。</p></a>
+    <a class="card" href="#learn"><h3>學習中心</h3><p>15 堂新手課：K 線、趨勢、支撐壓力、均線、RSI、停損、部位控管、ETF 與定期定額、槓桿與對賭、加密貨幣、本益比與交易心理，每堂附小測驗。</p></a>
     <a class="card" href="#practice"><h3>趨勢判讀練習</h3><p>看前段走勢猜後面會漲或跌，揭曉後告訴你哪些訊號偏多、哪些偏空。</p></a>
-    <a class="card" href="#trade"><h3>模擬交易</h3><p>ETF 與個股任你選，還能設定定期定額。練習模式可暫停、快轉並有教練提示；實戰模式時間不停，突發事件接連跳出。</p></a>
+    <a class="card" href="#trade"><h3>模擬交易</h3><p>ETF、個股、加密貨幣任你選，還有定期定額、槓桿做多做空、短線對賭。練習模式可暫停、快轉並有教練提示；實戰模式時間不停，突發事件接連跳出。</p></a>
     <a class="card" href="#review"><h3>策略分析</h3><p>勝率、賺賠比、最大回撤，並抓出追高、凹單、攤平、報復性交易等壞習慣。</p></a>
     <a class="card" href="#news"><h3>市場新聞</h3><p>近期國際市場重點整理，每則附一句「新手該學到什麼」。</p></a>
     <a class="card" href="#learn" data-gl="1"><h3>名詞小辭典</h3><p>本益比、殖利率、融資、當沖、ETF……看不懂的字隨查隨懂。</p></a>
@@ -179,7 +179,7 @@ label.l{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
 </style>
 <section class="view wrap" id="v-trade" hidden>
   <div class="vh" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between">
-    <div><h2>模擬交易</h2><p>起始資金 1,000,000 元。可交易 ETF 與個股，價格全由程式模擬、非真實行情，部分公司名稱以諧音代替，並會隨機發生各種突發事件。</p></div>
+    <div><h2>模擬交易</h2><p>起始資金 1,000,000 元。可交易 ETF、個股與加密貨幣，還能玩槓桿、做空、短線對賭等現實中不敢嘗試的玩法，全部使用虛擬資金。價格全由程式模擬、非真實行情，部分名稱以諧音代替，並會隨機發生各種突發事件。</p></div>
     <div class="mode" role="group" aria-label="模式"><button id="mP">練習模式</button><button id="mR" class="r">實戰模式</button></div>
   </div>
   <p class="mut" id="modeTip" style="margin:4px 0 0;font-size:14px"></p>
@@ -212,12 +212,25 @@ label.l{font-size:13px;color:var(--mut);display:block;margin:10px 0 4px}
         <label class="l">停損價 / 停利價</label>
         <div class="row"><input class="f" id="stopIn" type="number" inputmode="decimal" step="0.01" placeholder="停損" aria-label="停損價"><input class="f" id="tgtIn" type="number" inputmode="decimal" step="0.01" placeholder="停利" aria-label="停利價"></div>
         <div class="row" style="margin-top:8px"><button class="btn" id="bStop">設定停損停利</button><button class="btn" id="bRisk">1% 風險算股數</button></div>
-        <p class="mut" style="font-size:13px;margin:8px 0 0">手續費 0.1425%（最低 20 元），賣出另收證交稅 0.3%。實戰模式另有 0.05–0.15% 滑價。</p>
+        <p class="mut" style="font-size:13px;margin:8px 0 0">手續費 0.1425%（最低 20 元），賣出另收證交稅 0.3%。實戰模式另有 0.05–0.15% 滑價。加密貨幣手續費 0.1%、無證交稅。</p>
       </div>
-      <div class="card"><h3>定期定額</h3><p class="mut" style="font-size:13px;margin:0 0 4px">對目前選擇的標的，每隔固定時間自動買進固定金額。1 根 K 棒 ≈ 1 個交易日，20 根 ≈ 1 個月。</p>
+      <details class="card fold"><summary>定期定額（紀律投資）</summary><p class="mut" style="font-size:13px;margin:0 0 4px">對目前選擇的標的，每隔固定時間自動買進固定金額。1 根 K 棒 ≈ 1 個交易日，20 根 ≈ 1 個月。</p>
         <label class="l" for="dAmt">每期金額（元）</label><input class="f" id="dAmt" type="number" inputmode="numeric" min="1000" step="1000" value="10000">
         <label class="l" for="dEv">頻率</label><select class="f" id="dEv"><option value="5">每週（5 根）</option><option value="20" selected>每月（20 根）</option></select>
-        <button class="btn pri" id="dAdd" style="width:100%;margin-top:12px">建立定期定額</button><div id="dList" style="margin-top:10px"></div></div>
+        <button class="btn pri" id="dAdd" style="width:100%;margin-top:12px">建立定期定額</button><div id="dList" style="margin-top:10px"></div></details>
+      <details class="card fold"><summary>槓桿合約（做多／做空）<span class="warn">高風險</span></summary>
+        <p class="mut" style="font-size:13px;margin:0 0 8px">用保證金放大部位。倍數越高離「爆倉」越近：爆倉時保證金全數歸零。持倉每根 K 棒另收資金費用。僅限虛擬資金體驗。</p>
+        <div class="mode" role="group" aria-label="方向"><button data-ls="1" class="on">做多</button><button data-ls="-1" class="r">做空</button></div>
+        <label class="l" for="lLev">槓桿倍數</label><select class="f" id="lLev"></select>
+        <label class="l" for="lMg">保證金（元）</label><input class="f" id="lMg" type="number" inputmode="numeric" min="1000" step="1000" value="50000">
+        <p id="lPrev" class="mut" style="font-size:14px;margin:8px 0"></p>
+        <button class="btn pri" id="lOpen" style="width:100%">開倉</button><div id="lList" style="margin-top:10px"></div></details>
+      <details class="card fold"><summary>短線對賭（押漲跌）<span class="warn">賭博型</span></summary>
+        <p class="mut" style="font-size:13px;margin:0 0 8px">押一段時間後漲或跌：猜對拿回 1.9 倍下注金額，猜錯全沒。看起來像五五波，但賠率讓你長期一定輸。</p>
+        <label class="l" for="bAmt">下注金額（元）</label><input class="f" id="bAmt" type="number" inputmode="numeric" min="100" step="1000" value="10000">
+        <label class="l" for="bDur">時間</label><select class="f" id="bDur"><option value="1">下一根 K 棒</option><option value="5">5 根 K 棒</option></select>
+        <div class="gbtn" style="margin-top:12px"><button class="btn bU" id="bUp">押漲</button><button class="btn bD" id="bDn">押跌</button></div>
+        <p id="bStat" class="mut" style="font-size:14px;margin:10px 0 0"></p><div id="bList"></div></details>
       <div class="card pos"><h3>持股</h3><div id="posL"></div></div>
       <div class="card"><h3>盤中快訊</h3><ul class="feed" id="feed"></ul></div>
       <button class="btn" id="bReset">重設此模式帳戶</button>
@@ -280,10 +293,15 @@ footer{border-top:1px solid rgba(62,242,255,.15);padding:22px 0 30px;color:var(-
 .qz .opts button.r{border-color:#22f59a;background:rgba(34,245,154,.12)}.qz .opts button.w{border-color:#ff4d6d;background:rgba(255,77,109,.12)}
 .qz .why{font-size:14px;color:var(--mut);margin-top:6px}
 .ov[hidden],[hidden]{display:none!important}
+details.fold>summary{cursor:pointer;font:700 19px var(--hd);list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::after{content:'＋';margin-left:auto;color:var(--cy);font-size:22px}details.fold[open]>summary::after{content:'－'}
+.warn{font:600 12px var(--hd);color:var(--up);border:1px solid var(--up);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.mode button.on.r{background:var(--mg);color:#140418}
+.ent{padding:8px 0;border-bottom:1px solid rgba(120,150,255,.12);font-size:14px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;background:#0d1436;border:1px solid var(--cy);color:var(--ink);padding:10px 18px;border-radius:12px;box-shadow:0 0 20px rgba(62,242,255,.35);max-width:90vw;transition:.25s;opacity:0;pointer-events:none}
 #toast.on{opacity:1}
 </style>
-<footer><div class="wrap">本站僅供教育與模擬練習。所有價格皆為程式模擬，非真實行情；公司名稱部分以諧音代替，事件與人物皆為虛構，不構成任何投資建議。實際投資前請自行研究並評估風險。學習進度與交易紀錄只存在你的瀏覽器中，清除瀏覽資料會一併刪除。 <button class="btn" id="wipe" style="min-height:36px;font-size:13px;margin-left:6px">清除全部紀錄</button></div></footer>
+<footer><div class="wrap">本站僅供教育與模擬練習。所有價格皆為程式模擬，非真實行情；公司與幣種名稱部分以諧音代替，事件與人物皆為虛構。槓桿與對賭在現實中可能讓你損失全部本金，請勿以真實資金模仿，不構成任何投資建議。實際投資前請自行研究並評估風險。學習進度與交易紀錄只存在你的瀏覽器中，清除瀏覽資料會一併刪除。 <button class="btn" id="wipe" style="min-height:36px;font-size:13px;margin-left:6px">清除全部紀錄</button></div></footer>
 <div id="toast" role="status"></div>
 <div class="ov" id="ov" hidden><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
 
@@ -312,7 +330,7 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 /* ---------- random & series ---------- */
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
-function newSeries(o){return{sym:o.s,name:o.n,g:o.g,mu:0,sig:o.sig,vb:o.vb,shock:0,sl:0,gap:0,t:0,lock:false,bars:[{t:0,o:o.p,h:o.p,l:o.p,c:o.p,v:o.vb}]}}
+function newSeries(o){return{sym:o.s,name:o.n,g:o.g,u:o.u,mu:0,sig:o.sig,vb:o.vb,shock:0,sl:0,gap:0,t:0,lock:false,bars:[{t:0,o:o.p,h:o.p,l:o.p,c:o.p,v:o.vb}]}}
 function nextBar(sr,r=Math.random){
   if(!sr.lock&&r()<.035)sr.mu=(r()-.5)*sr.sig*.5;
   let mu=sr.mu;if(sr.sl>0){mu+=sr.shock;sr.sl--}
@@ -323,7 +341,7 @@ function nextBar(sr,r=Math.random){
   h*=1+Math.abs(gauss(r))*sr.sig*.25;l*=1-Math.abs(gauss(r))*sr.sig*.25;
   const v=Math.round(sr.vb*(.55+r()*.9)*(1+Math.abs(p/prev-1)*35+(sr.sl>0?.8:0)));
   sr.t++;sr.bars.push({t:sr.t,o:r2(o),h:r2(h),l:r2(l),c:r2(p),v});
-  if(sr.bars.length>300)sr.bars.shift();
+  if(sr.bars.length>220)sr.bars.shift();
 }
 function sma(a,n){const o=[];let s=0;for(let i=0;i<a.length;i++){s+=a[i];if(i>=n)s-=a[i-n];o.push(i>=n-1?s/n:null)}return o}
 function rsi(a,n=14){const o=Array(a.length).fill(null);let g=0,l=0;for(let i=1;i<a.length;i++){const d=a[i]-a[i-1],G=Math.max(d,0),L=Math.max(-d,0);if(i<=n){g+=G;l+=L;if(i===n){g/=n;l/=n;o[i]=l?100-100/(1+g/l):100}}else{g=(g*(n-1)+G)/n;l=(l*(n-1)+L)/n;o[i]=l?100-100/(1+g/l):100}}return o}
@@ -386,11 +404,13 @@ const L=[
 {id:'stop',k:'風險管理',t:'停損、停利與風險報酬比',s:'先決定錯了要賠多少，再決定對了想賺多少。這是活下來的第一條規則。',b:`<p><b>停損</b>：價格到某個位置就認賠出場。它的意義是「承認判斷錯誤」，避免小虧變大虧。下單之前就要決定停損價。</p><p><b>停利</b>：到達目標價就獲利了結，或用移動停利讓獲利奔跑。</p><p><b>風險報酬比</b>：預期獲利 ÷ 可能虧損。例如 100 元買、95 元停損（風險 5 元）、115 元停利（報酬 15 元），比例是 1:3。只要比例夠好，即使勝率只有 40%，長期仍可能賺錢。</p><p>虧損的數學很殘酷：賠 50% 要賺 100% 才能回本。這就是為什麼停損這麼重要。</p>`,q:[['帳戶虧損 50%，要賺多少才能回本？',['50%','75%','100%'],2,'剩一半的錢要翻倍才回到原點。'],['100 元買進、停損 96、停利 112，風險報酬比是？',['1:2','1:3','1:4'],1,'風險 4、報酬 12，所以 1:3。']]},
 {id:'size',k:'風險管理',t:'部位大小：1% 法則',s:'每筆交易最多只賠總資金的 1–2%，讓你連錯十次也還能繼續玩。',b:`<p>很多人只想「買什麼」，卻沒想「買多少」。專業交易者常用 <b>1% 法則</b>：每筆交易若觸發停損，最多只損失總資金的 1%。</p><p>計算方式：<b>股數 = 總資金 × 1% ÷（買價 − 停損價）</b></p><p>例：資金 100 萬，買價 50 元，停損 47 元。每股風險 3 元，可承受虧損 1 萬元，所以最多買 10,000 ÷ 3 ≈ 3,333 股。</p><p>模擬交易裡的「1% 風險算股數」按鈕會自動幫你算。另外也避免把大部分資金押在單一股票。</p>`,q:[['資金 50 萬、買價 100、停損 95，依 1% 法則最多買幾股？',['500 股','1,000 股','5,000 股'],1,'500,000 × 1% = 5,000；5,000 ÷ 5 = 1,000 股。']]},
 {id:'etf',k:'風險管理',t:'ETF 與定期定額',s:'用一檔 ETF 持有一籃子股票，再用固定金額分批買進，是新手最容易上手的組合。',b:`<p><b>ETF</b>（指數股票型基金）把一籃子股票包成一檔，像股票一樣在盤中買賣。買一檔 ETF 等於同時持有很多家公司，單一公司出事的衝擊會被攤薄。</p><ul><li><b>市值型</b>（例如 0050）：追蹤市值最大的一群公司，走勢接近大盤。</li><li><b>高股息型</b>（例如 0056、00878）：挑選配息較高的公司，偏重收息，但漲幅不一定追得上大盤。</li><li><b>主動式</b>（例如 00981A）：由經理人主動選股、不是被動追蹤指數，績效看經理人的功力，費用通常也較高。</li></ul><p><b>定期定額</b>就是每隔固定時間（每週、每月）投入固定金額，不管當時股價高低。股價低時買到的股數多、高時買到的少，平均成本會被拉平，也讓你不必一直煩惱「現在是不是好時機」。</p><p>例：每期投入 1 萬元，三期股價是 10、5、10 元，共買到 1,000 + 2,000 + 1,000 = 4,000 股，花 3 萬元，平均成本 7.5 元，低於三期股價的平均 8.33 元。</p><p>注意：定期定額不保證獲利。長期單邊下跌時一樣會虧，單邊上漲時也不如一開始就一次投入。它最大的價值是「紀律」。到模擬交易頁，用右側「定期定額」建立計畫，再按「快轉 20 根」看幾個月後的結果。本站價格是程式模擬，不代表真實 ETF 的報酬。</p>`,q:[['每期投入 1 萬元，三期股價是 10、5、10 元，平均成本約是？',['8.33 元','7.5 元','10 元'],1,'共花 3 萬元買到 4,000 股，30,000 ÷ 4,000 = 7.5 元。'],['定期定額最主要的好處是？',['保證賺錢','分散進場時間、不用猜時機','一定買在最低點'],1,'它靠紀律把成本攤平，不保證獲利，也不保證買在低點。'],['主動式 ETF 和市值型 ETF 最大的差別是？',['主動式由經理人選股，市值型追蹤指數','主動式不能買賣','市值型一定比較賺'],0,'主動式的績效取決於經理人，市值型則跟著指數走。']]},
+{id:'lev',k:'風險管理',t:'槓桿、做空與對賭',s:'槓桿同時放大獲利與虧損。看懂爆倉的算法，你才知道現實中為什麼不能亂玩。',b:`<p><b>槓桿</b>就是借力。拿 5 萬元當<b>保證金</b>、開 10 倍槓桿，等於操作 50 萬元的部位。價格漲 5%，你賺 2.5 萬（+50%）；價格跌 5%，你虧 2.5 萬（-50%）。</p><p><b>爆倉（強制平倉）</b>：虧損快把保證金吃光時，系統會強制幫你出場，保證金歸零。強平距離大約是「1 ÷ 槓桿倍數」：10 倍約跌 10% 就爆，100 倍只要波動 1% 就沒了。本站設定虧到 95% 保證金就強平。</p><ul><li><b>做空</b>：預期下跌，先賣再買回。跌了賺、漲了賠，而且價格上漲沒有上限，理論上虧損沒有上限。</li><li><b>資金費用</b>：持有槓桿單每段時間都要付利息或資金費，拖越久成本越高。</li><li><b>容錯率</b>：倍數越高，正常波動就足以把你洗出場，即使方向看對了也一樣。</li></ul><p><b>對賭的數學</b>：押漲跌、猜對拿回 1.9 倍，猜錯全沒。勝率 50% 時，每注期望值是 0.5 × 0.9 − 0.5 × 1 = −5%。勝率要超過 52.6% 才打平，而且每一注都是獨立事件，賭越多越接近必輸。</p><p>現實中，融資、期貨、選擇權和加密貨幣合約都有類似機制，不少人一夜之間賠光本金。本站讓你用虛擬資金安全體驗，請不要拿真錢模仿。</p>`,q:[['保證金 5 萬、槓桿 10 倍，價格不利方向變動 10%（忽略費用），結果是？',['虧 5 萬，保證金歸零','虧 5,000 元','不會虧'],0,'10% × 10 倍 = 100%，保證金全虧光。'],['賠率 1.9 的押漲跌，勝率 50%，長期平均結果是？',['打平','每注約虧 5%','每注賺 90%'],1,'0.5 × 0.9 − 0.5 × 1 = −0.05。'],['槓桿倍數越高，強平價離進場價會？',['越遠','越近','沒有關係'],1,'倍數越高，容許的波動越小。']]},
+{id:'crypto',k:'風險管理',t:'加密貨幣：全天候、高波動',s:'沒有漲跌停、沒有財報，也有交易所與詐騙風險。新手想玩，部位要比股票小很多。',b:`<p>加密貨幣的特性與股票很不一樣：</p><ul><li><b>24 小時交易</b>：沒有收盤，也沒有漲跌停，半夜也可能崩盤。</li><li><b>波動大</b>：單日漲跌 10% 不稀奇，小型幣可能一天翻倍或腰斬。</li><li><b>沒有財報可以估值</b>：價格主要由供需、情緒與消息決定。</li><li><b>迷因幣</b>：靠話題與社群炒作，沒有實質獲利支撐。</li><li><b>拉地毯（Rug Pull）</b>：團隊抽走資金後失聯，幣價直線歸零。</li><li><b>交易所風險</b>：交易所被駭或倒閉，資產可能追不回。</li></ul><p>風險管理要更嚴格：部位縮小、不用高槓桿、只拿輸得起的錢。模擬交易中的必特幣、乙太坊、夠夠幣、月球幣是諧音虛構、價格全由程式模擬，不代表真實行情。</p>`,q:[['月球幣這類迷因幣最大的風險是？',['價格靠情緒與喊單，可能一夜歸零','配息太少','成交量太大'],0,'沒有獲利支撐，價格只靠話題，崩起來沒有底。'],['同樣的資金，加密貨幣的部位大小應該？',['比股票小很多','和股票一樣','全部梭哈'],0,'波動更大，同樣的風險額度要換成更小的部位。']]},
 {id:'fund',k:'基本面',t:'基本面：EPS、本益比、殖利率',s:'技術面告訴你何時買，基本面告訴你值不值得買。',b:`<ul><li><b>EPS（每股盈餘）</b>：公司稅後淨利 ÷ 股數，代表每一股賺多少錢。</li><li><b>本益比（P/E）</b>：股價 ÷ EPS。本益比 15 代表用 15 年的獲利買下這家公司。成長快的產業本益比通常較高，要和同業比較才有意義。</li><li><b>殖利率</b>：每年現金股利 ÷ 股價。股價 100 元、配息 5 元，殖利率 5%。</li><li><b>營收與毛利率</b>：營收看成長，毛利率看產品競爭力與定價能力。</li></ul><p>財報、法說會與月營收公布時，股價常大幅波動，因為市場在重新評估公司價值。利率上升時，高本益比的成長股通常受到較大的評價壓力。</p>`,q:[['股價 60 元、EPS 4 元，本益比是？',['15','24','240'],0,'60 ÷ 4 = 15。'],['股價 80 元，每年配息 4 元，殖利率是？',['4%','5%','20%'],1,'4 ÷ 80 = 5%。']]},
 {id:'news',k:'基本面',t:'新聞與總經：如何解讀消息',s:'利率、通膨、財報與政策都會牽動股價，關鍵是「和預期比」。',b:`<p>市場反應的是<b>「實際 vs. 預期」的差距</b>，而不是消息本身好壞。財報很好但不如預期，股價照樣可能下跌；這就是「利多出盡」。</p><ul><li><b>升息</b>：資金成本變高，通常對股市（尤其高本益比的成長股）不利。</li><li><b>通膨數據</b>：高於預期會讓市場擔心繼續升息。</li><li><b>VIX 恐慌指數</b>：數字越高代表市場預期波動越大、越恐慌。</li></ul><p>新手的建議：重大消息公布前後波動劇烈，可以降低部位或先觀望。「新聞」頁每則新聞都附有一個學習重點。</p>`,q:[['公司公布獲利成長 20%，但市場原本預期 30%，股價可能？',['一定大漲','可能下跌','不會變動'],1,'低於預期常引發賣壓。']]},
 {id:'mind',k:'交易心理',t:'交易心理：打敗自己',s:'多數虧損不是因為不會分析，而是因為恐懼、貪婪和不甘心。',b:`<p>常見的心理陷阱：</p><ul><li><b>FOMO（錯失恐懼）</b>：看到大漲就怕沒上車，結果追在最高點。</li><li><b>凹單</b>：虧損不肯停損，期待「會漲回來」，小虧拖成大虧。</li><li><b>攤平</b>：越跌越買，把錯的部位越做越大。</li><li><b>報復性交易</b>：剛賠錢就急著下一筆想賺回來，通常賠更多。</li><li><b>過度交易</b>：每一根 K 棒都想進出，手續費和情緒一起吃掉獲利。</li></ul><p>對策：寫下交易計畫（進場理由、停損、停利、部位），照計畫執行，事後檢討。「策略分析」頁會自動幫你抓出這些習慣。</p>`,q:[['剛停損完立刻加大部位想賺回來，這叫？',['順勢交易','報復性交易','分散投資'],1,'情緒驅動的交易，風險極高。'],['虧損中的部位越跌越買，叫做？',['攤平','停損','停利'],0,'攤平會讓錯誤部位越來越大。']]}
 ];
-const G=[['ETF','指數股票型基金，一次買進一籃子股票，例如追蹤大盤的 ETF，適合新手分散風險。'],['大盤','通常指整體市場指數，台股為加權指數，美股常看 S&P 500。'],['多頭／空頭','多頭指看漲或上漲的市場；空頭指看跌或下跌的市場。'],['停損','預先設定的認賠出場價，用來限制虧損。'],['停利','到達目標價獲利出場。'],['本益比','股價 ÷ 每股盈餘，衡量股票貴或便宜的常用指標。'],['殖利率','年度現金股利 ÷ 股價。'],['EPS','每股盈餘，公司稅後淨利除以股數。'],['市值','股價 × 總股數，代表公司在市場上的總價值。'],['零股','不足 1,000 股的交易單位。'],['當沖','同一天買進又賣出，不留部位過夜，風險與成本都高。'],['融資','向券商借錢買股票，放大槓桿也放大虧損。'],['融券','向券商借股票來賣，看跌時使用（放空）。'],['除權息','公司發放股利時，股價會扣除股利金額。'],['填息','除息後股價漲回除息前的價格。'],['漲停／跌停','單日漲跌幅達到上限（台股 10%）。'],['成交量','一段時間內成交的股數或張數。'],['外資','外國機構投資人，台股的重要買賣力量。'],['滑價','實際成交價和預期價格的差異，市場波動大或流動性差時較明顯。'],['最大回撤','帳戶從高點到低點的最大跌幅，衡量策略風險。'],['勝率','獲利交易次數 ÷ 總交易次數。'],['賺賠比','平均獲利 ÷ 平均虧損。'],['VIX','美股波動率指數，俗稱恐慌指數。'],['升息／降息','央行調整基準利率，影響借貸成本與資金流向。'],['類股輪動','資金在不同產業之間移動，帶動不同類股輪流表現。'],['定期定額','每隔固定時間投入固定金額，不管股價高低，用紀律攤平成本。'],['市值型 ETF','追蹤市值最大的一群公司，走勢接近大盤，例如 0050。'],['高股息 ETF','挑選配息較高的公司，偏重收息，例如 0056、00878。'],['主動式 ETF','由經理人主動選股、不追蹤指數，績效取決於經理人，例如 00981A。'],['平均成本','總投入金額 ÷ 持有股數，定期定額會讓平均成本趨向長期平均價。']];
+const G=[['ETF','指數股票型基金，一次買進一籃子股票，例如追蹤大盤的 ETF，適合新手分散風險。'],['大盤','通常指整體市場指數，台股為加權指數，美股常看 S&P 500。'],['多頭／空頭','多頭指看漲或上漲的市場；空頭指看跌或下跌的市場。'],['停損','預先設定的認賠出場價，用來限制虧損。'],['停利','到達目標價獲利出場。'],['本益比','股價 ÷ 每股盈餘，衡量股票貴或便宜的常用指標。'],['殖利率','年度現金股利 ÷ 股價。'],['EPS','每股盈餘，公司稅後淨利除以股數。'],['市值','股價 × 總股數，代表公司在市場上的總價值。'],['零股','不足 1,000 股的交易單位。'],['當沖','同一天買進又賣出，不留部位過夜，風險與成本都高。'],['融資','向券商借錢買股票，放大槓桿也放大虧損。'],['融券','向券商借股票來賣，看跌時使用（放空）。'],['除權息','公司發放股利時，股價會扣除股利金額。'],['填息','除息後股價漲回除息前的價格。'],['漲停／跌停','單日漲跌幅達到上限（台股 10%）。'],['成交量','一段時間內成交的股數或張數。'],['外資','外國機構投資人，台股的重要買賣力量。'],['滑價','實際成交價和預期價格的差異，市場波動大或流動性差時較明顯。'],['最大回撤','帳戶從高點到低點的最大跌幅，衡量策略風險。'],['勝率','獲利交易次數 ÷ 總交易次數。'],['賺賠比','平均獲利 ÷ 平均虧損。'],['VIX','美股波動率指數，俗稱恐慌指數。'],['升息／降息','央行調整基準利率，影響借貸成本與資金流向。'],['類股輪動','資金在不同產業之間移動，帶動不同類股輪流表現。'],['定期定額','每隔固定時間投入固定金額，不管股價高低，用紀律攤平成本。'],['市值型 ETF','追蹤市值最大的一群公司，走勢接近大盤，例如 0050。'],['高股息 ETF','挑選配息較高的公司，偏重收息，例如 0056、00878。'],['主動式 ETF','由經理人主動選股、不追蹤指數，績效取決於經理人，例如 00981A。'],['平均成本','總投入金額 ÷ 持有股數，定期定額會讓平均成本趨向長期平均價。'],['槓桿','用保證金控制數倍的部位，同時放大獲利與虧損。'],['保證金','開槓桿單時押進去的本金，虧完就爆倉。'],['爆倉','虧損吃光保證金，被系統強制平倉，本金歸零。'],['做空','預期下跌，先賣出再買回，跌了賺、漲了賠。'],['資金費用','持有槓桿單期間定期支付的利息或費用。'],['期望值','每次下注的平均結果。期望值為負，玩越多越輸。'],['迷因幣','靠話題與社群情緒炒作的加密貨幣，沒有獲利支撐。'],['拉地毯','加密幣團隊抽走資金後跑路，價格瞬間歸零。']];
 
 const NEWS=[
 {d:'2026/12/09',src:'XTB',u:'https://www.xtb.com/en/market-analysis/daily-summary-a-rollercoaster-ride-following-the-fed-s-decision-wall-street-back-to-square-one-09-12-2026',t:'Fed 升息一碼，利率區間來到 4.00%–4.25%',p:'聯準會以 12 比 0 全票通過升息 0.25 個百分點。點陣圖上修讓 S&P 500 消息公布後一度跌約 1%，美元也走強。',l:'利率決策是全市場最重要的消息之一。市場在意的不只是「升不升」，更在意未來路徑（點陣圖）。'},
@@ -476,19 +496,19 @@ $('#pHint').onclick=()=>openModal(`<button class="btn x">關閉</button><h2>趨�
 onShow.practice=()=>{if(!P)newRound();else drawP();pScore()};
 
 /* ---------- simulation ---------- */
-const SYMS=[{s:'0050',n:'台灣50 ETF',p:62.3,sig:.0085,vb:30000,g:'etf'},{s:'0056',n:'高股息 ETF',p:37.8,sig:.0075,vb:40000,g:'etf'},{s:'00878',n:'永續高息 ETF',p:22.4,sig:.007,vb:50000,g:'etf'},{s:'00981A',n:'主動式成長 ETF',p:24.9,sig:.0095,vb:35000,g:'etf'},{s:'2330',n:'台績電',p:1085,sig:.015,vb:12000,g:'chip'},{s:'2454',n:'連發科',p:1420,sig:.017,vb:6000,g:'chip'},{s:'2603',n:'長容海運',p:215,sig:.026,vb:25000,g:'ship'},{s:'NEBU',n:'星雲科技',p:582,sig:.017,vb:9000,g:'tech'},{s:'ORIN',n:'獵戶能源',p:73.4,sig:.012,vb:26000,g:'oil'},{s:'AURA',n:'極光生技',p:126.5,sig:.026,vb:14000,g:'bio'}];
-const newAcct=()=>({cash:1e6,pos:{},trades:[],eq:[],lastLoss:-99,dca:[]});
+const SYMS=[{s:'0050',n:'台灣50 ETF',p:62.3,sig:.0085,vb:30000,g:'etf'},{s:'0056',n:'高股息 ETF',p:37.8,sig:.0075,vb:40000,g:'etf'},{s:'00878',n:'永續高息 ETF',p:22.4,sig:.007,vb:50000,g:'etf'},{s:'00981A',n:'主動式成長 ETF',p:24.9,sig:.0095,vb:35000,g:'etf'},{s:'2330',n:'台績電',p:1085,sig:.015,vb:12000,g:'chip'},{s:'2454',n:'連發科',p:1420,sig:.017,vb:6000,g:'chip'},{s:'2603',n:'長容海運',p:215,sig:.026,vb:25000,g:'ship'},{s:'NEBU',n:'星雲科技',p:582,sig:.017,vb:9000,g:'tech'},{s:'ORIN',n:'獵戶能源',p:73.4,sig:.012,vb:26000,g:'oil'},{s:'AURA',n:'極光生技',p:126.5,sig:.026,vb:14000,g:'bio'},{s:'BTC',n:'必特幣',p:3180,sig:.03,vb:8000,g:'crypto',u:'每 0.001 顆'},{s:'ETH',n:'乙太坊',p:1120,sig:.036,vb:12000,g:'crypto',u:'每 0.01 顆'},{s:'DOGE',n:'夠夠幣',p:84,sig:.055,vb:60000,g:'crypto',u:'每 1,000 枚'},{s:'MOON',n:'月球幣',p:150,sig:.085,vb:90000,g:'crypto',u:'每 10,000 枚'}];
+const newAcct=()=>({cash:1e6,pos:{},trades:[],eq:[],lastLoss:-99,dca:[],lev:[],bets:[],bs:{n:0,w:0,net:0},nid:0});
 function fixS(){S.done??={};S.conv??='tw';S.prac??={ok:0,n:0,st:0,best:0};S.mode??='practice';S.ind??={ma:1,vol:1,rsi:0};
   if(!S.sim||!Array.isArray(S.sim.ser))S.sim={ser:[],news:[]};S.sim.news??=[];
   SYMS.forEach(o=>{if(!S.sim.ser.some(x=>x.sym===o.s)){const sr=newSeries(o);for(let i=0;i<150;i++)nextBar(sr);S.sim.ser.push(sr)}});
-  S.sim.ser.forEach(sr=>{const o=SYMS.find(x=>x.s===sr.sym);if(o){sr.name=o.n;sr.g=o.g}});
+  S.sim.ser.forEach(sr=>{const o=SYMS.find(x=>x.s===sr.sym);if(o){sr.name=o.n;sr.g=o.g;sr.u=o.u}});
   S.sim.clk??=Math.max(...S.sim.ser.map(x=>x.t));
-  S.acct??={};['practice','real'].forEach(m=>{S.acct[m]??=newAcct();S.acct[m].dca??=[]})}
+  S.acct??={};['practice','real'].forEach(m=>{S.acct[m]??=newAcct();S.acct[m].dca??=[];S.acct[m].lev??=[];S.acct[m].bets??=[];S.acct[m].bs??={n:0,w:0,net:0};S.acct[m].nid??=0})}
 fixS();
 let sel=0,running=false,timer=null;
 const acct=()=>S.acct[S.mode],ser=()=>S.sim.ser[sel],last=sr=>sr.bars[sr.bars.length-1].c;
-function equity(A){let v=A.cash;for(const k in A.pos){const sr=S.sim.ser.find(s=>s.sym===k);if(sr)v+=A.pos[k].q*last(sr)}return v}
-const GRP={etf:['0050','0056','00878','00981A'],chip:['2330','2454']};
+function equity(A){let v=A.cash;for(const k in A.pos){const sr=S.sim.ser.find(s=>s.sym===k);if(sr)v+=A.pos[k].q*last(sr)}for(const l of (A.lev||[])){const sr=S.sim.ser.find(s=>s.sym===l.sym);if(sr)v+=Math.max(0,l.m+l.side*(last(sr)-l.entry)*l.q)}return v}
+const GRP={etf:['0050','0056','00878','00981A'],chip:['2330','2454'],crypto:['BTC','ETH','DOGE','MOON']};
 const EV=[
 ['all',-1,.8,'某大國總統深夜發文，宣布對進口晶片加徵關稅，亞洲市場一片錯愕','政策喊話屬於「系統性風險」：全市場一起跌，連 ETF 也躲不掉。消息剛出時情緒最亂，先確認自己有設停損，別急著追殺。'],
 ['all',1,.7,'同一位總統隔天又發文改口「關稅可以談」，市場急速回補','消息面反覆時股價會來回洗盤。部位小一點，才不會一天內被兩個方向來回打到。'],
@@ -519,15 +539,26 @@ const EV=[
 ['2603',-1,1.3,'運價指數連續下跌，市場擔心運力過剩','景氣循環股在高點時本益比反而很低，看似便宜常是陷阱。'],
 ['rand',1,1.3,'網紅直播預言{n}將大漲，散戶蜂擁追價','「明牌」常常是追高：當你聽到時，股價往往已經反映了。'],
 ['rand',-1,1.3,'投顧老師報的明牌{n}突然急殺，群組一片哀號','別人的明牌不會幫你付虧損。進場前自己想好理由和停損。'],
-['rand',-1,1.2,'{n}傳出主要客戶砍單，法人下調評等','客戶集中度高的公司，一個客戶的變動就能大幅影響獲利。']
+['rand',-1,1.2,'{n}傳出主要客戶砍單，法人下調評等','客戶集中度高的公司，一個客戶的變動就能大幅影響獲利。'],
+['crypto',1,1.3,'現貨加密貨幣 ETF 通過審查，傳統資金湧入','消息面利多讓價格大漲，但 24 小時交易、沒有漲跌停，跌起來也一樣快。'],
+['crypto',-1,1.5,'某大型加密貨幣交易所疑遭駭客盜走巨額資產，暫停提領','交易所本身就是風險：幣放在別人那裡，出事時你不是第一順位。'],
+['crypto',-1,1.2,'多國監管機構聯手發布加密資產管制聲明','政策是加密貨幣最大的變數之一，一則聲明就能讓價格閃崩。'],
+['crypto',-1,1.6,'傳出大型避險基金爆倉，連環強制平倉引發加密貨幣閃崩','槓桿讓下跌變成連鎖反應：有人爆倉被迫賣出，價格更低，下一批人又被強平。'],
+['BTC',1,1.3,'必特幣減半倒數，市場預期供給減少而看漲','「供給減少會漲」是常見說法，但市場往往提前反應，利多不一定持續。'],
+['BTC',-1,1.2,'鯨魚錢包搬動大量必特幣到交易所，市場擔心賣壓','持有大量幣的「鯨魚」一動，就可能影響價格。這類消息真假難辨。'],
+['ETH',1,1.4,'乙太坊網路升級順利完成，手續費下降','技術升級是基本面利多，但要小心「利多出盡」。'],
+['DOGE',1,2,'某科技大亨在社群貼出狗狗圖，夠夠幣瞬間暴衝','迷因幣靠的是情緒與話題，沒有獲利支撐，漲跌都不需要理由。'],
+['DOGE',-1,1.6,'夠夠幣暴衝後獲利了結賣壓湧現，一小時回吐大半漲幅','追在迷因幣暴衝之後，往往買在最高點。'],
+['MOON',1,3,'月球幣被網紅集體喊單「要去月球」，價格暴衝',"喊單常是為了拉高出貨：越多人喊，越要想想誰在賣給你。",0.45],
+['MOON',-1,3,'月球幣開發團隊失聯、官網關閉，疑似捲款跑路（拉地毯）','「拉地毯」是加密世界常見的詐騙：錢被抽走後價格直線歸零，通常無法追回。',-0.7]
 ];
 function fireNews(){const e=EV[Math.floor(Math.random()*EV.length)],sc=e[0],mag=e[2],real=S.mode==='real',dir=e[1]||(Math.random()<.5?1:-1);
   let tg;if(sc==='all')tg=S.sim.ser;else if(sc==='rand'){const c=S.sim.ser.filter(x=>x.g!=='etf');tg=[c[Math.floor(Math.random()*c.length)]]}else{const ids=GRP[sc]||[sc];tg=S.sim.ser.filter(x=>ids.includes(x.sym))}
   if(!tg.length)return;
-  tg.forEach(sr=>{sr.shock=dir*sr.sig*(.25+Math.random()*.35)*mag*(real?1.3:1);sr.sl=6+Math.floor(Math.random()*10);sr.gap=dir*sr.sig*(.8+Math.random()*1.2)*mag});
+  tg.forEach(sr=>{sr.shock=dir*sr.sig*(.25+Math.random()*.35)*mag*(real?1.3:1);sr.sl=6+Math.floor(Math.random()*10);sr.gap=e[5]!=null?e[5]:dir*sr.sig*(.8+Math.random()*1.2)*mag});
   const txt=e[3].replace('{n}',tg[0].name);
   S.sim.news.unshift({t:S.sim.clk,txt,dir,who:tg.length===S.sim.ser.length?'全市場':tg.map(x=>x.sym).join('/'),tip:e[4]||''});S.sim.news.length=Math.min(S.sim.news.length,40);toast((dir>0?'▲ ':'▼ ')+txt)}
-function tick(){S.sim.clk++;if(Math.random()<(S.mode==='real'?.03:.022))fireNews();S.sim.ser.forEach(sr=>nextBar(sr));checkStops();runDca();const A=acct();A.eq.push({t:S.sim.clk,v:Math.round(equity(A))});if(A.eq.length>900)A.eq.shift();renderTrade();saveSoon()}
+function tick(){S.sim.clk++;if(Math.random()<(S.mode==='real'?.03:.022))fireNews();S.sim.ser.forEach(sr=>nextBar(sr));checkStops();checkLev();settleBets();runDca();const A=acct();A.eq.push({t:S.sim.clk,v:Math.round(equity(A))});if(A.eq.length>900)A.eq.shift();renderTrade();saveSoon()}
 function startRun(){if(running)return;running=true;timer=setInterval(tick,1200/(+$('#spd').value));$('#play').textContent='暫停'}
 function stopRun(){running=false;clearInterval(timer);$('#play').textContent='開始'}
 $('#play').onclick=()=>{if(running){if(S.mode==='real')return toast('實戰模式無法暫停，市場不會等你');stopRun()}else startRun()};
@@ -537,7 +568,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRun();e
 
 function ctxNow(sr,size,A){const cl=sr.bars.map(b=>b.c),m=sma(cl,20),n=cl.length-1,slope=m[n]-m[n-5];return{tr:slope>0&&cl[n]>m[n]?1:slope<0&&cl[n]<m[n]?-1:0,rsi:Math.round(rsi(cl)[n]),r5:cl[n]/cl[n-5]-1,size,afterLoss:sr.t-A.lastLoss<=3}}
 function buy(q){const A=acct(),sr=ser();q=Math.floor(q);if(!(q>0))return toast('請輸入股數');let p=last(sr);if(S.mode==='real')p=r2(p*(1+.0005+Math.random()*.001));
-  const cost=p*q,fee=Math.max(20,Math.round(cost*.001425));if(cost+fee>A.cash)return toast('現金不足');
+  const F=FEE(sr),cost=p*q,fee=Math.max(F.min,Math.round(cost*F.r));if(cost+fee>A.cash)return toast('現金不足');
   const eqv=equity(A);A.cash-=cost+fee;let P=A.pos[sr.sym];
   if(!P)P=A.pos[sr.sym]={q:0,avg:0,fee:0,inT:sr.t,ctx:ctxNow(sr,cost/eqv,A),stop:null,tgt:null,stopEver:false,adds:0,avgDown:0};
   else{P.dca=false;P.adds++;if(p<P.avg)P.avgDown++;P.ctx.size=Math.max(P.ctx.size,(P.avg*P.q+cost)/eqv)}
@@ -545,7 +576,7 @@ function buy(q){const A=acct(),sr=ser();q=Math.floor(q);if(!(q>0))return toast('
   renderTrade();save();toast(`買進 ${sr.name} ${fmt(q)} 股 @ ${fp(p)}`)}
 function sell(q,why='手動',fx,idx=sel){const A=acct(),sr=S.sim.ser[idx],P=A.pos[sr.sym];if(!P)return toast('沒有這檔持股');q=Math.min(Math.floor(q),P.q);if(!(q>0))return toast('請輸入股數');
   let p=fx??last(sr);if(S.mode==='real'&&fx==null)p=r2(p*(1-.0005-Math.random()*.001));
-  const amt=p*q,fee=Math.max(20,Math.round(amt*.001425)),tax=Math.round(amt*.003),bf=P.fee*q/P.q,pnl=(p-P.avg)*q-fee-tax-bf;
+  const F=FEE(sr),amt=p*q,fee=Math.max(F.min,Math.round(amt*F.r)),tax=Math.round(amt*F.tax),bf=P.fee*q/P.q,pnl=(p-P.avg)*q-fee-tax-bf;
   A.cash+=amt-fee-tax;
   A.trades.push({sym:sr.sym,name:sr.name,q,en:r2(P.avg),ex:r2(p),pnl:Math.round(pnl),pct:pnl/(P.avg*q),inT:P.inT,outT:sr.t,hold:sr.t-P.inT,why,stop:P.stopEver,ctx:P.ctx,adds:P.adds,avgDown:P.avgDown,dca:!!P.dca,ts:Date.now()});
   if(A.trades.length>500)A.trades.shift();
@@ -586,23 +617,56 @@ function coachTip(sr){const cl=sr.bars.map(b=>b.c),n=cl.length-1,m=sma(cl,20),m5
   if(P&&last(sr)<P.avg*.95)out.push('持股已虧損超過 5%，檢查當初的進場理由還成立嗎？');
   const nw=S.sim.news[0];if(nw&&S.sim.clk-nw.t<4)out.push(`剛出現${nw.dir>0?'利多':'利空'}消息「${esc(nw.txt)}」，消息面衝擊常延續數根 K 棒，但追在跳空後也可能買在高點。`);
   if(sr.g==='etf'&&!acct().dca.some(d=>d.sym===sr.sym&&d.on))out.push('這是 ETF，很適合試試右側的「定期定額」：把風險分散在時間上，再按「快轉 20 根」看幾個月後的結果。');
+  if(sr.g==='crypto')out.push('加密貨幣全天候交易、沒有漲跌停，波動遠大於股票。新手請把部位縮小，別用高槓桿。');
+  if(acct().lev.length)out.push('你有槓桿單：盯緊強平價，並問自己「如果現在爆倉，我能接受嗎？」');
   return out}
-function renderTrade(){if(cur!=='trade')return;const A=acct(),sr=ser();
+function renderTrade(){if(cur!=='trade')return;const A=acct(),sr=ser();renderExtra(A,sr);
   $('#dList').innerHTML=(A.dca||[]).map((d,i)=>{const s=S.sim.ser.find(x=>x.sym===d.sym);if(!s)return'';const v=d.q*last(s),r=d.inv?v/d.inv-1:0,av=d.q?d.inv/d.q:0;return`<div style="padding:8px 0;border-bottom:1px solid rgba(120,150,255,.12);font-size:14px"><b>${esc(s.name)}</b> <span class="mut">每${d.every===5?'週':'月'} ${fmt(d.amt)} 元 · ${d.on?'進行中':'已停止'} · 已扣 ${d.cnt} 次</span><br>投入 ${fmt(d.inv)} · 市值 ${fmt(v)} · <span class="${cls(r)}">${pc(r)}</span> · 均價 ${fp(av)}<br><button class="btn" data-dt="${i}" style="min-height:34px;font-size:13px;margin-top:6px">${d.on?'停止':'刪除'}</button></div>`}).join('')||'<p class="mut" style="margin:0;font-size:14px">還沒有定期定額計畫。</p>';
   $('#symt').innerHTML=S.sim.ser.map((s,i)=>{const b=s.bars,ch=b[b.length-1].c/b[b.length-2].c-1;return`<button data-s="${i}" class="${i===sel?'on':''}">${s.name}<small class="${cls(ch)}">${s.sym} ${fp(last(s))} ${pc(ch,2)}</small></button>`}).join('');
-  const b=sr.bars,ch=b[b.length-1].c/b[b.length-2].c-1;$('#qPx').textContent=fp(last(sr));$('#qPx').className=cls(ch);$('#qCh').textContent=pc(ch,2);$('#qCh').className='num '+cls(ch);$('#qNm').textContent=`${sr.name}（${sr.sym}）· 第 ${sr.t} 根 · 模擬價格`;
+  const b=sr.bars,ch=b[b.length-1].c/b[b.length-2].c-1;$('#qPx').textContent=fp(last(sr));$('#qPx').className=cls(ch);$('#qCh').textContent=pc(ch,2);$('#qCh').className='num '+cls(ch);$('#qNm').textContent=`${sr.name}（${sr.sym}）· 第 ${sr.t} 根 · 模擬價格${sr.u?' · '+sr.u:''}`;
   drawT();const eq=equity(A);let un=0;for(const k in A.pos){const s=S.sim.ser.find(x=>x.sym===k);un+=(last(s)-A.pos[k].avg)*A.pos[k].q}
   $('#aEq').textContent=fmt(eq);$('#aRet').textContent=pc(eq/1e6-1,2);$('#aRet').className=cls(eq-1e6);$('#aCash').textContent=fmt(A.cash);$('#aUn').textContent=(un>=0?'+':'')+fmt(un);$('#aUn').className=cls(un);
-  const ks=Object.keys(A.pos);$('#posL').innerHTML=ks.length?ks.map(k=>{const P=A.pos[k],s=S.sim.ser.find(x=>x.sym===k),u=(last(s)-P.avg)*P.q;return`<div><span>${s.name}<br><small class="mut">${fmt(P.q)} 股 · 成本 ${fp(P.avg)}${P.stop?' · 停損 '+fp(P.stop):''}${P.tgt?' · 停利 '+fp(P.tgt):''}</small></span><b class="num ${cls(u)}">${u>=0?'+':''}${fmt(u)}<br><small>${pc(last(s)/P.avg-1)}</small></b></div>`}).join(''):'<p class="mut" style="margin:0">目前沒有持股。</p>';
+  const ks=Object.keys(A.pos);$('#posL').innerHTML=ks.length?ks.map(k=>{const P=A.pos[k],s=S.sim.ser.find(x=>x.sym===k),u=(last(s)-P.avg)*P.q;return`<div><span>${s.name}<br><small class="mut">${fmt(P.q)} ${s.g==='crypto'?'單位':'股'} · 成本 ${fp(P.avg)}${P.stop?' · 停損 '+fp(P.stop):''}${P.tgt?' · 停利 '+fp(P.tgt):''}</small></span><b class="num ${cls(u)}">${u>=0?'+':''}${fmt(u)}<br><small>${pc(last(s)/P.avg-1)}</small></b></div>`}).join(''):'<p class="mut" style="margin:0">目前沒有持股。</p>';
   $('#feed').innerHTML=S.sim.news.slice(0,12).map(n=>`<li><time>#${n.t}</time><span class="${n.dir>0?'up':'dn'}">${n.dir>0?'▲':'▼'}</span> ${esc(n.txt)}${n.tip?`<br><small class="mut">${esc(n.tip)}</small>`:''}</li>`).join('')||'<li class="mut">開始後，隨機的市場消息會出現在這裡。</li>';
   if(S.mode==='practice')$('#coach').innerHTML='<b>教練提示</b><br>'+coachTip(sr).join('<br>');
   const tr=A.trades.slice(-10).reverse();$('#tTbl').innerHTML=tr.length?`<thead><tr><th>股票</th><th>股數</th><th>買均價</th><th>賣價</th><th>損益</th><th>原因</th></tr></thead><tbody>${tr.map(t=>`<tr><td>${t.name}</td><td>${fmt(t.q)}</td><td>${fp(t.en)}</td><td>${fp(t.ex)}</td><td class="${cls(t.pnl)}">${t.pnl>=0?'+':''}${fmt(t.pnl)}</td><td>${t.why}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="mut">還沒有完成的交易。買進再賣出後會出現在這裡。</td></tr></tbody>'}
 onShow.trade=()=>{setMode(S.mode)};
 
 /* ---------- dca ---------- */
-function dcaBuy(A,sr,amt){const p=r2(last(sr)*(S.mode==='real'?1+.0005+Math.random()*.001:1)),q=Math.floor(amt/(p*1.001425));if(q<1)return null;const cost=p*q,fee=Math.max(1,Math.round(cost*.001425));if(cost+fee>A.cash)return null;A.cash-=cost+fee;
+function dcaBuy(A,sr,amt){const p=r2(last(sr)*(S.mode==='real'?1+.0005+Math.random()*.001:1)),F=FEE(sr),q=Math.floor(amt/(p*(1+F.r)));if(q<1)return null;const cost=p*q,fee=Math.max(1,Math.round(cost*F.r));if(cost+fee>A.cash)return null;A.cash-=cost+fee;
   let P=A.pos[sr.sym];if(!P)P=A.pos[sr.sym]={q:0,avg:0,fee:0,inT:sr.t,ctx:ctxNow(sr,0,A),stop:null,tgt:null,stopEver:false,adds:0,avgDown:0,dca:true};
   P.avg=(P.avg*P.q+p*q)/(P.q+q);P.q+=q;P.fee+=fee;return{q,p,cost:cost+fee}}
+function FEE(sr){return sr.g==='crypto'?{r:.001,min:1,tax:0}:{r:.001425,min:20,tax:.003}}
+function sy(k){return S.sim.ser.find(x=>x.sym===k)}
+let qk='',levKind='',lSide=1;
+function renderExtra(A,sr){
+  const k=sr.g==='crypto'?'c':'s';
+  if(k!==qk){qk=k;const st=k==='c'?[['1','1 單位'],['10','10 單位'],['100','100 單位'],['max','全部資金']]:[['100','100 股'],['1000','1 張'],['5000','5 張'],['max','全部資金']];$$('.qs button').forEach((b,i)=>{b.dataset.q=st[i][0];b.textContent=st[i][1]});$('#qty').value=k==='c'?10:1000;$('label[for=qty]').textContent=k==='c'?'數量（單位，見上方標示）':'股數（1 張 = 1,000 股）'}
+  if(k!==levKind){levKind=k;const Ls=k==='c'?[5,10,25,50,100]:[2,5,10],cur=+$('#lLev').value;$('#lLev').innerHTML=Ls.map(v=>`<option value="${v}">${v}x</option>`).join('');$('#lLev').value=Ls.includes(cur)?cur:Ls[1]}
+  const lv=+$('#lLev').value||5,mg=Math.max(0,+$('#lMg').value||0),p=last(sr),liq=p*(1-lSide*.95/lv),dist=Math.abs(liq/p-1);
+  $('#lPrev').innerHTML=`名目部位 ${fmt(mg*lv)} 元 · 強平價 <b>${fp(liq)}</b>（距現價 ${(dist*100).toFixed(1)}%）`+(dist<sr.sig*3?'<br><span class="up">⚠ 強平距離不到 3 根 K 棒的一般波動，很容易瞬間爆倉。</span>':'');
+  $('#lList').innerHTML=A.lev.map(l=>{const s=sy(l.sym);if(!s)return'';const u=l.side*(last(s)-l.entry)*l.q,e=l.m+u-l.m0;return`<div class="ent"><b>${esc(s.name)}</b> <span class="${l.side>0?'up':'dn'}">${l.lev}x ${l.side>0?'做多':'做空'}</span> <span class="mut">保證金 ${fmt(l.m0)}</span><br>損益 <b class="${cls(e)}">${e>=0?'+':''}${fmt(e)}</b>（${pc(e/l.m0)}）· 進場 ${fp(l.entry)} · 強平 <b>${fp(l.liq)}</b><br><button class="btn" data-lc="${l.id}" style="min-height:34px;font-size:13px;margin-top:6px">平倉</button></div>`}).join('')||'<p class="mut" style="margin:0;font-size:14px">目前沒有槓桿單。</p>';
+  $('#bList').innerHTML=A.bets.map(b=>{const s=sy(b.sym),d=b.dir*(last(s)-b.p0);return`<div class="ent">${esc(s.name)} <span class="${b.dir>0?'up':'dn'}">押${b.dir>0?'漲':'跌'}</span> ${fmt(b.amt)} 元 · 還有 ${Math.max(0,b.due-S.sim.clk)} 根 · 目前<span class="${cls(d)}">${d>0?'領先':d<0?'落後':'持平'}</span></div>`}).join('');
+  const bs=A.bs;$('#bStat').textContent=bs.n?`戰績：${bs.w} 勝 ${bs.n-bs.w} 敗（勝率 ${Math.round(bs.w/bs.n*100)}%）· 累計 ${bs.net>=0?'+':''}${fmt(bs.net)} 元。賠率 1.9，勝率要超過 52.6% 才不虧。`:'還沒下注。賠率 1.9，勝率要超過 52.6% 才不虧。'}
+function openLev(){const A=acct(),sr=ser(),lv=+$('#lLev').value,mg=Math.round(+$('#lMg').value);if(!(mg>=1000))return toast('保證金至少 1,000 元');if(A.lev.length>=8)return toast('最多同時 8 張槓桿單');
+  let p=last(sr);if(S.mode==='real')p=r2(p*(1+lSide*(.0005+Math.random()*.001)));const fee=Math.round(mg*lv*.0006);if(mg+fee>A.cash)return toast('現金不足');
+  const sz=mg/equity(A),cx=ctxNow(sr,sz,A);if(lSide<0){cx.tr=-cx.tr;cx.rsi=100-cx.rsi;cx.r5=-cx.r5}A.cash-=mg+fee;A.nid++;A.lev.push({id:A.nid,sym:sr.sym,side:lSide,lev:lv,entry:p,q:mg*lv/p,m0:mg,m:mg,fee,liq:p*(1-lSide*.95/lv),inT:sr.t,ctx:cx});
+  save();renderTrade();toast(`${lSide>0?'做多':'做空'} ${sr.name} ${lv}x，強平價 ${fp(p*(1-lSide*.95/lv))}`)}
+function closeLev(id,why,fx){const A=acct(),i=A.lev.findIndex(l=>l.id===id);if(i<0)return;const l=A.lev[i],sr=sy(l.sym);let p=fx??last(sr);if(fx==null&&S.mode==='real')p=r2(p*(1-l.side*(.0005+Math.random()*.001)));
+  const un=l.side*(p-l.entry)*l.q,cf=Math.round(l.q*p*.0006),ret=why==='爆倉'?0:Math.max(0,l.m+un-cf),pnl=ret-(l.m0+l.fee);A.cash+=ret;A.lev.splice(i,1);
+  A.trades.push({sym:l.sym,name:`${sr.name} ${l.lev}x${l.side>0?'多':'空'}`,q:Math.round(l.q*1000)/1000,en:r2(l.entry),ex:r2(p),pnl:Math.round(pnl),pct:pnl/l.m0,inT:l.inT,outT:sr.t,hold:sr.t-l.inT,why,stop:false,ctx:l.ctx,adds:0,avgDown:0,lev:l.lev,ts:Date.now()});if(A.trades.length>500)A.trades.shift();if(pnl<0)A.lastLoss=sr.t;
+  save();renderTrade();toast(why==='爆倉'?`💥 ${sr.name} ${l.lev}x 爆倉，保證金 ${fmt(l.m0)} 元歸零`:`平倉 ${sr.name} ${l.lev}x，損益 ${pnl>=0?'+':''}${fmt(pnl)}`)}
+function checkLev(){const A=acct();[...A.lev].forEach(l=>{const sr=sy(l.sym);if(!sr)return;const b=sr.bars[sr.bars.length-1];l.m-=l.q*b.c*(S.mode==='real'?.0004:.0002);
+  if((l.side>0?b.l<=l.liq:b.h>=l.liq)||l.m+l.side*(b.c-l.entry)*l.q<=0)closeLev(l.id,'爆倉',l.liq)})}
+function placeBet(dir){const A=acct(),sr=ser(),amt=Math.round(+$('#bAmt').value),dur=+$('#bDur').value;if(!(amt>=100))return toast('下注至少 100 元');if(amt>A.cash)return toast('現金不足');if(A.bets.length>=10)return toast('最多同時 10 注');
+  A.cash-=amt;A.nid++;A.bets.push({id:A.nid,sym:sr.sym,dir,amt,p0:last(sr),c0:S.sim.clk,due:S.sim.clk+dur,t0:sr.t});save();renderTrade()}
+function settleBets(){const A=acct();A.bets=A.bets.filter(b=>{if(S.sim.clk<b.due)return true;const sr=sy(b.sym),p=last(sr),d=b.dir*(p-b.p0),win=d>0,pay=win?Math.round(b.amt*1.9):d===0?b.amt:0,pnl=pay-b.amt;A.cash+=pay;A.bs.n++;if(win)A.bs.w++;A.bs.net+=pnl;
+  A.trades.push({sym:b.sym,name:sr.name+' 對賭',q:1,en:b.p0,ex:p,pnl,pct:pnl/b.amt,inT:b.t0,outT:sr.t,hold:b.due-b.c0,why:'對賭',stop:false,ctx:{tr:0,rsi:50,r5:0,size:0,afterLoss:false},adds:0,avgDown:0,bet:true,ts:Date.now()});if(A.trades.length>500)A.trades.shift();
+  toast(`對賭${win?'獲勝 +':'落敗 '}${fmt(pnl)} 元（${sr.name}）`);return false})}
+$$('[data-ls]').forEach(b=>b.onclick=()=>{lSide=+b.dataset.ls;$$('[data-ls]').forEach(x=>x.classList.toggle('on',x===b));renderTrade()});
+$('#lLev').onchange=$('#lMg').oninput=()=>renderTrade();$('#lOpen').onclick=openLev;
+$('#lList').addEventListener('click',e=>{const b=e.target.closest('[data-lc]');if(b)closeLev(+b.dataset.lc,'平倉')});
+$('#bUp').onclick=()=>placeBet(1);$('#bDn').onclick=()=>placeBet(-1);
 function runDca(){const A=acct();(A.dca||[]).forEach(d=>{if(!d.on||S.sim.clk<d.next)return;const sr=S.sim.ser.find(x=>x.sym===d.sym);if(!sr)return;const r=dcaBuy(A,sr,d.amt);d.next=S.sim.clk+d.every;
   if(r){d.inv+=r.cost;d.q+=r.q;d.cnt++;toast(`定期定額買進 ${sr.name} ${fmt(r.q)} 股 @ ${fp(r.p)}`)}else{d.on=false;toast('現金不足，'+sr.name+' 的定期定額已暫停')}})}
 $('#dAdd').onclick=()=>{const A=acct(),sr=ser(),amt=Math.round(+$('#dAmt').value),ev=+$('#dEv').value;if(!(amt>=1000))return toast('每期金額至少 1,000 元');if(A.dca.some(d=>d.sym===sr.sym&&d.on))return toast('這檔已經有進行中的定期定額');
@@ -612,7 +676,10 @@ $('#ff').onclick=()=>{if(S.mode==='real')return;for(let i=0;i<20;i++)tick();toas
 
 /* ---------- analysis ---------- */
 function maxDD(eq){let pk=-Infinity,dd=0;eq.forEach(e=>{pk=Math.max(pk,e.v);dd=Math.max(dd,(pk-e.v)/pk)});return dd}
-function analyze(T0,A){const T=T0.filter(t=>!t.dca),n=T.length,r={n,sug:[],score:0,style:'資料不足'};if(!n)return r;
+function analyze(T0,A){const T=T0.filter(t=>!t.dca&&!t.bet),B=T0.filter(t=>t.bet),n=T.length,r={n,sug:[],score:0,style:'資料不足'};
+  r.bn=B.length;r.bw=B.filter(t=>t.pnl>0).length;r.bp=B.reduce((s,t)=>s+t.pnl,0);
+  const betSug=()=>{if(r.bn)r.sug.push(['bad',`玩了 ${r.bn} 注對賭`,`勝率 ${Math.round(r.bw/r.bn*100)}%，累計 ${r.bp>=0?'+':''}${fmt(r.bp)} 元。賠率 1.9 時勝率要超過 52.6% 才打平，期望值是負的，賭越多越接近必輸。想練習方向判斷，用「趨勢判讀」練習更划算。`])};
+  if(!n){betSug();return r}
   const W=T.filter(t=>t.pnl>0),Ls=T.filter(t=>t.pnl<=0),sum=a=>a.reduce((s,t)=>s+t.pnl,0),avg=(a,f)=>a.length?a.reduce((s,t)=>s+f(t),0)/a.length:0;
   r.wr=W.length/n;r.aw=avg(W,t=>t.pnl);r.al=avg(Ls,t=>t.pnl);r.pf=Ls.length&&sum(Ls)?sum(W)/-sum(Ls):W.length?9.99:0;r.tot=sum(T);r.exp=r.tot/n;r.payoff=r.al?r.aw/-r.al:9.99;
   r.hw=avg(W,t=>t.hold);r.hl=avg(Ls,t=>t.hold);r.dd=A&&A.eq&&A.eq.length?maxDD(A.eq):0;
@@ -633,6 +700,9 @@ function analyze(T0,A){const T=T0.filter(t=>!t.dca),n=T.length,r={n,sug:[],score
   if(r.wt>.6){sc+=6;add('good','懂得順勢交易',`${Math.round(r.wt*100)}% 的買進發生在多頭格局，方向感不錯。`)}
   if(n/(Math.max(1,(T[n-1].outT-T[0].inT)))*100>25){sc-=6;add('bad','交易頻率偏高',`平均每 100 根 K 棒交易超過 25 次。手續費和證交稅會累積侵蝕獲利，也容易情緒化。`)}
   if(!S2.some(s=>s[0]==='bad')&&n>=5)add('good','沒有明顯壞習慣','可以嘗試更嚴格的條件：只做風險報酬比 1:2 以上的機會，並記錄每筆的進場理由。');
+  const LV=T.filter(t=>t.lev);r.liq=LV.filter(t=>t.why==='爆倉').length;r.avgLev=LV.length?LV.reduce((s,t)=>s+t.lev,0)/LV.length:0;
+  if(r.liq>0){sc-=14;add('bad',`爆倉 ${r.liq} 次`,`槓桿單爆倉會讓保證金全數歸零，你的平均槓桿是 ${r.avgLev.toFixed(1)}x。倍數越低、強平價離現價越遠，越能撐過正常波動。`)}else if(r.avgLev>10){sc-=8;add('bad','槓桿倍數偏高',`你的平均槓桿是 ${r.avgLev.toFixed(1)}x，一次正常波動就可能爆倉。新手建議先從 2–3 倍開始。`)}
+  betSug();
   r.score=Math.max(5,Math.min(98,Math.round(sc+(r.wr-.5)*30)));
   const ah=avg(T,t=>t.hold);r.style=ah<5?'短線快進快出型':r.wt>.55?'趨勢追蹤型':r.ctr>.45?'逆勢抄底型':'波段混合型';
   S2.sort((a,b)=>(a[0]==='bad'?0:a[0]===''?1:2)-(b[0]==='bad'?0:b[0]===''?1:2));return r}
