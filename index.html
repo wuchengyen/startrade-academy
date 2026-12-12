@@ -273,7 +273,7 @@ tr.me td{color:var(--cy);font-weight:700}table th{text-align:left;color:var(--mu
 .nw a.src{margin-top:auto;font-size:14px}
 </style>
 <section class="view wrap" id="v-news" hidden>
-  <div class="vh"><h2>市場新聞與學習點</h2><p>上方即時新聞每 3 小時自動更新，並依內容附上對應的學習重點；下方「本週重點解讀」為 12 月 11 日整理。</p></div>
+  <div class="vh"><h2>市場新聞與學習點</h2><p>上方即時新聞約每小時自動更新，並依內容附上對應的學習重點；下方「本週重點解讀」為 12 月 11 日整理。</p></div>
   <div id="liveSec" hidden><p class="mut" id="liveUp" style="margin-top:0"></p><div class="nw" id="live"></div><h2 style="margin-top:36px">本週重點解讀</h2></div>
   <div class="nw" id="nw"></div>
   <h2 style="margin-top:36px">模擬盤快訊</h2>
@@ -743,7 +743,7 @@ document.fonts&&document.fonts.ready.then(()=>{readC();onShow[cur]&&onShow[cur](
 /* ---------- live news ---------- */
 function ago(d){const m=(Date.now()-new Date(d))/6e4;if(!(m>=0))return'';if(m<60)return Math.max(1,Math.round(m))+' 分鐘前';if(m<1440)return Math.round(m/60)+' 小時前';return Math.round(m/1440)+' 天前'}
 async function loadNews(){try{const r=await fetch('news.json?t='+Date.now());if(!r.ok)return;const j=await r.json();if(!j.items||!j.items.length)return;
-  $('#liveUp').textContent='即時財經新聞 · 最後更新 '+new Date(j.updated).toLocaleString('zh-TW',{hour12:false});
+  const h=(Date.now()-new Date(j.updated))/36e5;$('#liveUp').textContent='即時財經新聞 · 最後更新 '+new Date(j.updated).toLocaleString('zh-TW',{hour12:false})+(h>6?'（超過 6 小時未更新，系統每小時自動重試）':'');
   $('#live').innerHTML=j.items.slice(0,24).map(n=>{const u=/^https:\/\//.test(n.link||'')?n.link:'#';return`<article class="card"><time>${esc(ago(n.date))} · ${esc(n.source||'')}${n.cat?' · '+esc(n.cat):''}</time><h3>${esc(n.title)}</h3>${n.tip?`<p class="lesson"><b>新手學習點：</b>${esc(n.tip)}</p>`:''}<a class="src" href="${esc(u)}" target="_blank" rel="noopener">閱讀原文 ↗</a></article>`}).join('');
   $('#liveSec').hidden=false}catch(e){}}
 loadNews();

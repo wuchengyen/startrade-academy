@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 */3 * * *"   # 每 3 小時抓一次新聞並重新部署
+    - cron: "7 * * * *"   # 每小時抓一次新聞並重新部署（GitHub 排程可能延遲）
   workflow_dispatch:
 
 permissions:
